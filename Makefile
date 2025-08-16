@@ -1,5 +1,5 @@
 # Variables
-OBJECTS = loader.o kmain.o
+OBJECTS = loader.o kmain.o io_a.o io_c.o mem.o
 CC = gcc
 CFLAGS = -m32 -nostdlib -nostdinc -fno-builtin -fno-stack-protector \
          -nostartfiles -nodefaultlibs -Wall -Wextra -Werror -c
@@ -40,5 +40,5 @@ run: os.iso
 
 # Clean up generated files
 clean:
-	rm -rf *.o kernel.elf os.iso
+	rm -rf *.o kernel.elf os.iso bochslog.txt com1.out
 
