@@ -2,27 +2,26 @@
 #define INCLUDE_GDT_C
 
 #include <sys/types.h>
-struct gdt_desc {
-  u_int16_t limit_low;
-  u_int16_t base_low;
-  u_int8_t base_mid;
-  u_int8_t seg_type : 4;
-  u_int8_t desc_type : 1;
-  u_int8_t descr_priv_lvl : 2;
-  u_int8_t segment_present : 1;
-  u_int8_t limit_high : 4;
-  u_int8_t sys_soft : 1;
-  u_int8_t is_64 : 1;
-  u_int8_t op_size : 1; // Always 1
-  u_int8_t granularity : 1;
-  u_int8_t base_high;
+
+#define GDT_SIZE 3
+
+struct GDTEntry {
+  u_int16_t limit_low;  // Lower bytes of limit
+  u_int16_t base_low;   // Lower bytes of base
+  u_int8_t base_mid;    // Mid bytes of base
+  u_int8_t access;      // Access bits
+  u_int8_t granularity; // Granularity bits
+  u_int8_t base_high;   // High bytes of the base
 } __attribute__((packed));
 
-struct gdt {
+struct GDTPtr {
   unsigned int address;
   unsigned short size;
 } __attribute__((packed));
 
-struct gdt_desc *setup_gdt();
+void setup_gdt();
+
+void set_gdt_entry(struct GDTEntry *entry, u_int32_t base, u_int32_t limit,
+                   u_int8_t access, u_int8_t gran);
 
 #endif // !INCLUDE_GDT_C
